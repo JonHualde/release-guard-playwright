@@ -49,7 +49,15 @@ test.describe("blog & admin surface guard", () => {
       .locator('meta[name="robots"]')
       .first()
       .getAttribute("content");
-    expect(robotsContent).toContain(hasPublishedArticles ? "index" : "noindex");
+    const robotsDirectives = (robotsContent ?? "")
+      .split(",")
+      .map((d) => d.trim().toLowerCase());
+    if (hasPublishedArticles) {
+      expect(robotsDirectives).toContain("index");
+      expect(robotsDirectives).not.toContain("noindex");
+    } else {
+      expect(robotsDirectives).toContain("noindex");
+    }
     const blogCanonical = await page
       .locator('link[rel="canonical"]')
       .first()
@@ -61,21 +69,27 @@ test.describe("blog & admin surface guard", () => {
     );
     expect(indexOverflow).toBeLessThanOrEqual(1);
 
-    // 3. When published articles exist in sitemap, require cards & full Article -> Contact journey.
+    // 3. When published articles exist in sitemap, require exact URL match & full Article -> Contact journey.
     if (hasPublishedArticles) {
       const articleLinks = page.locator('[data-testid^="blog-post-link-"]');
-      expect(await articleLinks.count()).toBeGreaterThanOrEqual(
-        publishedArticleUrls.length,
+      const renderedPaths = await articleLinks.evaluateAll((els) =>
+        els.map((el) => el.getAttribute("href") ?? ""),
       );
+      for (const sitemapUrl of publishedArticleUrls) {
+        const expectedPath = new URL(sitemapUrl).pathname;
+        expect(renderedPaths).toContain(expectedPath);
+      }
 
-      await articleLinks.first().click();
+      const firstExpectedUrl = publishedArticleUrls[0];
+      const firstExpectedPath = new URL(firstExpectedUrl).pathname;
+      await page.locator(`a[href="${firstExpectedPath}"]`).first().click();
       await expect(page.getByTestId("blog-post-article")).toBeVisible();
 
       const articleCanonical = await page
         .locator('link[rel="canonical"]')
         .first()
         .getAttribute("href");
-      expect(articleCanonical).toMatch(/^https:\/\/jonhualde\.com\/blog\/fr\/[a-z0-9-]+$/);
+      expect(articleCanonical).toBe(firstExpectedUrl);
 
       const articleOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -85,7 +99,15 @@ test.describe("blog & admin surface guard", () => {
       await expect(page.getByTestId("blog-post-cta-link")).toBeVisible();
       await page.getByTestId("blog-post-cta-link").click();
       await expect(page.getByTestId("section-contact")).toBeInViewport();
-      await expect(page.getByTestId("contact-cal-container")).toBeVisible();
+      const calContainer = page.getByTestId("contact-cal-container");
+      await expect(calContainer).toBeVisible();
+      expect(await calContainer.getAttribute("data-cal-link")).toMatch(
+        /^jon-hualde\/[a-z0-9-]+$/,
+      );
+      await expect(page.getByTestId("contact-cta")).toHaveAttribute(
+        "href",
+        /^https:\/\/cal\.com\/jon-hualde\/[a-z0-9-]+$/,
+      );
     }
 
     const origin = new URL(page.url()).origin;
