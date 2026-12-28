@@ -111,7 +111,6 @@ class HomePage {
   }
 
   async selectLanguage(language: HomeTypes.LanguageOption) {
-    await this.languageSwitcher.hover();
     await this.languageOptions[language].click();
   }
 
