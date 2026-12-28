@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "runAt": "2026-12-28T18:29:50.810Z",
+  "durationMs": 57304,
+  "status": "passed",
+  "totals": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "trigger": "schedule",
+  "siteVersion": "4a2569393a53c696bf237a1fe582553f",
+  "commit": "fa5ee86",
+  "runUrl": "https://github.com/JonHualde/release-guard-playwright/actions/runs/52358297013",
+  "reportPath": "report/",
+  "tests": [
+    {
+      "title": "blog & admin surface guard › blog journey, sitemap coherence, SEO metadata and zero runtime errors",
+      "file": "blog.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 5674,
+      "retries": 0
+    },
+    {
+      "title": "blog & admin surface guard › drafts, draft media, unknown slugs, and admin paths strictly return 404",
+      "file": "blog.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 390,
+      "retries": 0
+    },
+    {
+      "title": "blog & admin surface guard › sitemap, robots.txt and JSON-LD respect privacy and SEO gates",
+      "file": "blog.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 193,
+      "retries": 0
+    },
+    {
+      "title": "blog & admin surface guard › blog journey, sitemap coherence, SEO metadata and zero runtime errors",
+      "file": "blog.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 3852,
+      "retries": 0
+    },
+    {
+      "title": "blog & admin surface guard › drafts, draft media, unknown slugs, and admin paths strictly return 404",
+      "file": "blog.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 211,
+      "retries": 0
+    },
+    {
+      "title": "blog & admin surface guard › sitemap, robots.txt and JSON-LD respect privacy and SEO gates",
+      "file": "blog.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 134,
+      "retries": 0
+    },
+    {
+      "title": "conversion guard › primary CTA exposes the booking flow",
+      "file": "cta.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3306,
+      "retries": 0
+    },
+    {
+      "title": "conversion guard › secondary CTA leads visitors to the client work",
+      "file": "cta.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 2250,
+      "retries": 0
+    },
+    {
+      "title": "conversion guard › contact offers a fallback without booking",
+      "file": "cta.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 705,
+      "retries": 0
+    },
+    {
+      "title": "conversion guard › primary CTA exposes the booking flow",
+      "file": "cta.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 2874,
+      "retries": 0
+    },
+    {
+      "title": "conversion guard › secondary CTA leads visitors to the client work",
+      "file": "cta.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 2414,
+      "retries": 0
+    },
+    {
+      "title": "conversion guard › contact offers a fallback without booking",
+      "file": "cta.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 839,
+      "retries": 0
+    },
+    {
+      "title": "localization guard › visitor can switch from French to English and keep preference across reload",
+      "file": "localization.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 3105,
+      "retries": 0
+    },
+    {
+      "title": "localization guard › visitor can switch from French to English and keep preference across reload",
+      "file": "localization.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 3055,
+      "retries": 0
+    },
+    {
+      "title": "navigation guard › desktop nav reaches diagnostic",
+      "file": "navigation.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 2044,
+      "retries": 0
+    },
+    {
+      "title": "navigation guard › desktop nav reaches clientWork",
+      "file": "navigation.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 941,
+      "retries": 0
+    },
+    {
+      "title": "navigation guard › desktop nav reaches proof",
+      "file": "navigation.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 2259,
+      "retries": 0
+    },
+    {
+      "title": "navigation guard › desktop nav reaches about",
+      "file": "navigation.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 2229,
+      "retries": 0
+    },
+    {
+      "title": "navigation guard › desktop nav reaches contact",
+      "file": "navigation.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 2440,
+      "retries": 0
+    },
+    {
+      "title": "credibility content guard › visitor can see the sections that explain the work and the proof",
+      "file": "sections.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 1751,
+      "retries": 0
+    },
+    {
+      "title": "credibility content guard › working conditions are visible on arrival",
+      "file": "sections.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 772,
+      "retries": 0
+    },
+    {
+      "title": "credibility content guard › visitor can see the sections that explain the work and the proof",
+      "file": "sections.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 1484,
+      "retries": 0
+    },
+    {
+      "title": "credibility content guard › working conditions are visible on arrival",
+      "file": "sections.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 928,
+      "retries": 0
+    },
+    {
+      "title": "technical health guard › main visitor journey has no first-party runtime errors",
+      "file": "technical-health.test.ts",
+      "project": "desktop-chromium",
+      "status": "passed",
+      "durationMs": 2217,
+      "retries": 0
+    },
+    {
+      "title": "technical health guard › main visitor journey has no first-party runtime errors",
+      "file": "technical-health.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 2295,
+      "retries": 0
+    },
+    {
+      "title": "mobile usability guard › mobile visitor can open navigation and reach booking section",
+      "file": "responsive.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 2392,
+      "retries": 0
+    },
+    {
+      "title": "mobile usability guard › page does not create obvious horizontal overflow",
+      "file": "responsive.test.ts",
+      "project": "mobile-chromium",
+      "status": "passed",
+      "durationMs": 889,
+      "retries": 0
+    }
+  ]
+}
