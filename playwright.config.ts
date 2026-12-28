@@ -57,7 +57,7 @@ export default defineConfig({
     /* Test against mobile viewports. */
     {
       name: "mobile-chromium",
-      testIgnore: [/localization\.test\.ts/, /navigation\.test\.ts/],
+      testIgnore: [/navigation\.test\.ts/],
       use: { ...devices["Pixel 5"] },
     },
   ],
